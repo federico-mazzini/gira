@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Una lista, una ruota, una sorpresa. Il tuo piccolo studio del caso, anche offline.">
+  <title>gira. — Fai spazio al caso.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%23d5f55c'/%3E%3Cpath d='M32 9v46M9 32h46M16 16l32 32M16 48l32-32' stroke='%23191919' stroke-width='8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-star" viewBox="0 0 48 48"><path d="M24 3v42M3 24h42M9 9l30 30M9 39 39 9" fill="none" stroke="currentColor" stroke-width="6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m17 3 4 4-4 4M3 17h3c5 0 7-10 12-10h3M17 13l4 4-4 4M3 7h3c2 0 3 1 4 3m4 4c1 2 3 3 4 3h3"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="m11 4-5 4H3v8h3l5 4V4Zm4 4c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="m11 4-5 4H3v8h3l5 4V4Zm5 5 6 6m0-6-6 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 4V3H3v13h1"/></symbol>
+  </svg>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="gira, pagina iniziale"><svg><use href="#i-star"/></svg>gira<span>.</span></a>
+      <span class="brand-caption">IL TUO PICCOLO STUDIO DEL CASO</span>
+      <div class="top-actions">
+        <button id="sound-button" class="icon-button" aria-label="Disattiva suoni" aria-pressed="true" title="Suoni"><svg class="icon"><use href="#i-volume"/></svg></button>
+        <button id="fullscreen-button" class="icon-button" aria-label="Schermo intero" title="Schermo intero"><svg class="icon"><use href="#i-expand"/></svg></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-title"><span class="eyebrow">MENO INDECISIONE. PIÙ SORPRESE.</span><h1 id="page-title">Fai spazio al <em>caso.</em><svg aria-hidden="true"><use href="#i-star"/></svg></h1></div>
+        <p>Nomi, idee, piccole grandi decisioni.<br>Tu metti le possibilità. Noi le facciamo girare.</p>
+      </section>
+
+      <div class="workspace">
+        <section class="entry-panel" aria-labelledby="entries-title">
+          <div class="panel-heading"><h2 id="entries-title">Le possibilità</h2><span id="entry-count" class="count-badge">8</span></div>
+          <div class="editor-card" id="drop-zone">
+            <div class="editor-topline"><label for="entries">LA TUA LISTA</label><span>Una voce per riga</span></div>
+            <textarea id="entries" spellcheck="false" aria-describedby="list-help" placeholder="Sofia&#10;Luca&#10;Giulia&#10;…"></textarea>
+            <div class="editor-bottom"><span id="list-help">Ogni riga, una possibilità.</span><button id="clear-button" class="text-button">Svuota</button></div>
+            <div class="drop-overlay" aria-hidden="true"><svg class="icon"><use href="#i-upload"/></svg><span>Lascia qui il tuo .txt</span></div>
+          </div>
+          <div class="list-tools"><button id="import-button" class="import-button"><svg class="icon"><use href="#i-upload"/></svg>Importa un .txt<span class="file-tag">TXT</span></button><button id="shuffle-button" class="icon-button" aria-label="Mescola l’ordine della lista" title="Mescola l’ordine"><svg class="icon"><use href="#i-shuffle"/></svg></button><button id="export-button" class="icon-button" aria-label="Salva lista come file TXT" title="Salva lista .txt"><svg class="icon"><use href="#i-download"/></svg></button></div>
+          <input type="file" id="file-input" accept=".txt,text/plain" hidden>
+          <p id="validation" class="validation" role="status" hidden></p>
+          <button id="deduplicate-button" class="duplicate-button" hidden></button>
+
+          <div class="preferences">
+            <label class="switch-row" for="remove-winner"><span><strong>Una volta sola</strong><small>Escludi chi è già stato estratto</small></span><input id="remove-winner" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span></label>
+            <div class="duration-row"><label for="duration">Il ritmo del giro</label><select id="duration"><option value="7">Un po’ di suspense</option><option value="4">Veloce e deciso</option></select></div>
+          </div>
+          <div class="local-note"><span class="tiny-star">✳</span>La tua lista resta su questo dispositivo.</div>
+        </section>
+
+        <section class="wheel-panel" aria-label="Ruota delle possibilità">
+          <div class="wheel-stage" id="wheel-stage">
+            <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
+            <span class="stage-caption" aria-hidden="true">IL PROSSIMO GIRO CAMBIA TUTTO</span>
+            <div class="chance-sticker" aria-hidden="true"><svg><use href="#i-star"/></svg><span>100%<small>IMPREVEDIBILE</small></span></div>
+            <div class="wheel-assembly">
+              <div class="pointer" id="pointer" aria-hidden="true"><span></span></div>
+              <div class="wheel-rim"><canvas id="wheel" width="1200" height="1200" aria-label="Anteprima della ruota, con una sezione per ogni voce"></canvas></div>
+              <button id="hub-button" class="wheel-hub" aria-label="Fai girare la ruota"><svg aria-hidden="true"><use href="#i-star"/></svg></button>
+            </div>
+            <div class="live-pill"><span id="live-dot"></span><span id="wheel-status" role="status">Tutto può succedere</span></div>
+          </div>
+          <div class="spin-controls"><button id="spin-button" class="spin-button"><svg aria-hidden="true"><use href="#i-star"/></svg><span id="spin-label">Fai girare la ruota</span><span class="button-key" aria-hidden="true">↵</span></button><p id="spin-hint">oppure premi <kbd>spazio</kbd><span class="hint-divider">/</span><span id="probability">8 voci, stesse possibilità.</span></p></div>
+        </section>
+      </div>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="history-heading"><h2 id="history-title"><svg class="icon"><use href="#i-clock"/></svg>Gli ultimi colpi di fortuna <span id="history-count">0</span></h2><button id="clear-history" class="text-button" hidden>Cancella cronologia</button></div>
+        <div id="history-list" class="history-list"><p class="history-empty">Il primo nome potrebbe essere il tuo. Fai un giro.</p></div>
+      </section>
+    </main>
+    <footer><span>FATTO PER CHI NON SA SCEGLIERE. E PER CHI AMA SORPRENDERSI.</span><span>Una lista. Infinite possibilità.<svg aria-hidden="true"><use href="#i-star"/></svg></span></footer>
+  </div>
+
+  <dialog id="result-dialog" aria-labelledby="result-title" aria-describedby="result-subtitle">
+    <div class="result-card"><button id="close-result" class="icon-button result-close" aria-label="Chiudi risultato"><svg class="icon"><use href="#i-close"/></svg></button><div class="result-emblem" aria-hidden="true"><svg><use href="#i-star"/></svg></div><p class="eyebrow" id="result-subtitle">IL CASO HA DETTO LA SUA.</p><h2 id="result-title"></h2><p id="result-detail"></p><button id="again-button" class="spin-button"><svg aria-hidden="true"><use href="#i-star"/></svg>Ancora un giro</button><div class="result-actions"><button id="remove-result" class="text-button">Escludi questa voce</button><span>·</span><button id="copy-result" class="text-button">Copia risultato</button></div></div>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"><div class="confirm-card"><h2 id="confirm-title">Facciamo spazio?</h2><p id="confirm-description"></p><div class="confirm-actions"><button id="cancel-confirm" class="secondary-button">Annulla</button><button id="accept-confirm" class="primary-button">Conferma</button></div></div></dialog>
+  <canvas id="confetti" popover="manual" aria-hidden="true"></canvas>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript>Per far girare la ruota, abilita JavaScript nel browser.</noscript>
+</body>
+</html>
