@@ -350,5 +350,13 @@
   dropZone.addEventListener('drop', event => { event.preventDefault(); dragDepth = 0; dropZone.classList.remove('dragging'); importFile(event.dataTransfer.files[0]); });
   window.addEventListener('pagehide', persist);
 
+  const listToggle = $('list-toggle');
+  listToggle.addEventListener('click', () => {
+    const collapsed = $('workspace').classList.toggle('list-collapsed');
+    listToggle.setAttribute('aria-expanded', String(!collapsed));
+    $('list-toggle-label').textContent = collapsed ? 'Mostra lista' : 'Nascondi lista';
+    $('list-drawer').inert = collapsed;
+  });
+
   restore(); setSoundUI(); refresh({ save: false }); renderHistory();
 })();

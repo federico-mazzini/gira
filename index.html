@@ -36,12 +36,9 @@
     </header>
 
     <main>
-      <section class="intro" aria-labelledby="page-title">
-        <div class="intro-title"><span class="eyebrow">MENO INDECISIONE. PIÙ SORPRESE.</span><h1 id="page-title">Fai spazio al <em>caso.</em><svg aria-hidden="true"><use href="#i-star"/></svg></h1></div>
-        <p>Nomi, idee, piccole grandi decisioni.<br>Tu metti le possibilità. Noi le facciamo girare.</p>
-      </section>
-
-      <div class="workspace">
+      <div class="list-toggle-bar"><button id="list-toggle" class="list-toggle" aria-expanded="true" aria-controls="list-drawer"><span aria-hidden="true">☰</span><span id="list-toggle-label">Nascondi lista</span><span class="list-toggle-arrow" aria-hidden="true">‹</span></button></div>
+      <div class="workspace" id="workspace">
+        <div class="list-drawer" id="list-drawer">
         <section class="entry-panel" aria-labelledby="entries-title">
           <div class="panel-heading"><h2 id="entries-title">Le possibilità</h2><span id="entry-count" class="count-badge">8</span></div>
           <div class="editor-card" id="drop-zone">
@@ -61,6 +58,8 @@
           </div>
           <div class="local-note"><span class="tiny-star">✳</span>La tua lista resta su questo dispositivo.</div>
         </section>
+
+        </div>
 
         <section class="wheel-panel" aria-label="Ruota delle possibilità">
           <div class="wheel-stage" id="wheel-stage">
